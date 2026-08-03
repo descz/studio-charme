@@ -3,81 +3,82 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" type="image/png" href="img/favicon.png" />
 <title>Studio Charme — Jundiaí</title>
 <meta name="description" content="Salão de beleza e estética em Jundiaí com nota 4,9. Alisamento, estética e bem-estar com carinho." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
 <style>
-  :root {{
+  :root {
     --base: #0e0c11; --surface: #16131a; --surface-hi: #1f1b25;
     --primary: #d8a4b0; --primary-dim: #b5828f;
     --accent: #f5f0f1; --muted: #9b9197;
     --radius: 14px; --radius-sm: 10px; --maxw: 1140px;
-  }}
-  * {{ margin:0; padding:0; box-sizing:border-box; }}
-  html {{ scroll-behavior:smooth; }}
-  body {{ background:var(--base); color:var(--accent); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }}
-  img {{ max-width:100%; display:block; }}
-  a {{ color:inherit; text-decoration:none; }}
-  .wrap {{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }}
-  .mono {{ font-family:'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color:var(--muted); }}
-  header {{ position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(10,11,13,.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(240,242,245,.06); }}
-  .nav {{ display:flex; align-items:center; justify-content:space-between; height:64px; }}
-  .logo {{ font-family:'Cormorant Garamond',sans-serif; font-weight:700; font-size:22px; letter-spacing:-.02em; }}
-  .logo span {{ color:var(--primary); }}
-  .nav-links {{ display:flex; gap:28px; font-size:14px; color:var(--muted); }}
-  .nav-links a:hover {{ color:var(--accent); }}
-  .btn {{ display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#1a080d; font-weight:600; font-size:14px; padding:12px 22px; border-radius:var(--radius-sm); transition:filter .2s, transform .2s; }}
-  .btn:hover {{ filter:brightness(1.12); transform:translateY(-1px); }}
-  .btn.ghost {{ background:var(--surface-hi); color:var(--accent); }}
-  .hamburger {{ display:none; background:none; border:none; color:var(--accent); font-size:24px; cursor:pointer; }}
-  .hero {{ padding:150px 0 80px; position:relative; overflow:hidden; }}
-  .hero-bg {{ position:absolute; inset:0; z-index:-1; }}
-  .hero-bg img {{ width:100%; height:100%; object-fit:cover; opacity:.3; }}
-  .hero-bg::after {{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,11,13,.6) 0%, var(--base) 94%); }}
-  .hero .mono {{ color:var(--primary); }}
-  h1 {{ font-family:'Cormorant Garamond',sans-serif; font-weight:700; font-size:clamp(38px,6.5vw,70px); line-height:1.05; letter-spacing:-.02em; margin:18px 0 20px; max-width:760px; }}
-  h1 em {{ font-style:normal; color:var(--primary); }}
-  .hero p {{ font-size:18px; color:var(--muted); max-width:560px; margin-bottom:32px; }}
-  .hero-cta {{ display:flex; gap:14px; flex-wrap:wrap; }}
-  .hero-meta {{ display:flex; gap:24px; margin-top:48px; flex-wrap:wrap; }}
-  .hero-meta div {{ display:flex; align-items:center; gap:8px; }}
-  .stars {{ color:#f4b942; letter-spacing:2px; }}
-  section {{ padding:80px 0; }}
-  .sec-head {{ margin-bottom:44px; }}
-  .sec-head h2 {{ font-family:'Cormorant Garamond',sans-serif; font-size:clamp(28px,4vw,44px); letter-spacing:-.02em; margin-top:10px; }}
-  .sec-head p {{ color:var(--muted); margin-top:8px; max-width:560px; }}
-  .about-grid {{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }}
-  .about-grid img {{ border-radius:var(--radius); box-shadow:0 8px 24px rgba(0,0,0,.5); }}
-  .about-grid h3 {{ font-family:'Cormorant Garamond',sans-serif; font-size:24px; margin-bottom:14px; }}
-  .about-grid p {{ color:var(--muted); margin-bottom:14px; }}
-  .hours {{ display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; margin-top:24px; background:var(--surface); padding:20px; border-radius:var(--radius); }}
-  .hours .row {{ display:flex; justify-content:space-between; font-size:14px; gap:12px; }}
-  .hours .row span:last-child {{ color:var(--accent); font-weight:500; }}
-  .cards {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }}
-  .card {{ background:var(--surface); border-radius:var(--radius); padding:28px; box-shadow:0 8px 24px rgba(0,0,0,.5); transition:transform .2s, background .2s; }}
-  .card:hover {{ transform:translateY(-4px); background:var(--surface-hi); }}
-  .card .num {{ font-family:'JetBrains Mono',monospace; color:var(--primary); font-size:13px; }}
-  .card h3 {{ font-family:'Cormorant Garamond',sans-serif; font-size:19px; margin:10px 0 8px; }}
-  .card p {{ color:var(--muted); font-size:14px; }}
-  .gallery {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }}
-  .gallery img {{ width:100%; height:240px; object-fit:cover; border-radius:var(--radius); transition:transform .3s, box-shadow .3s; box-shadow:0 4px 16px rgba(0,0,0,.4); }}
-  .gallery img:hover {{ transform:scale(1.03); box-shadow:0 8px 28px rgba(47,158,99,.18); }}
-  .loc {{ display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }}
-  .loc .addr {{ background:var(--surface); padding:24px; border-radius:var(--radius); margin-bottom:16px; }}
-  .loc .addr .mono {{ color:var(--primary); }}
-  .loc .addr h3 {{ font-family:'Cormorant Garamond',sans-serif; margin:8px 0; font-size:20px; }}
-  .loc .addr p {{ color:var(--muted); font-size:14px; }}
-  .map {{ border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.5); min-height:320px; background:var(--surface-hi); }}
-  footer {{ border-top:1px solid rgba(240,242,245,.06); padding:40px 0 56px; }}
-  footer p {{ color:var(--muted); font-size:13px; }}
-  @media(max-width:820px){{
-    .nav-links {{ display:none; }}
-    .hamburger {{ display:block; }}
-    .about-grid, .loc, .hours {{ grid-template-columns:1fr; }}
-    .hero {{ padding-top:120px; }}
-  }}
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--base); color:var(--accent); font-family:'Inter',sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  img { max-width:100%; display:block; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+  .mono { font-family:'JetBrains Mono',monospace; letter-spacing:.06em; text-transform:uppercase; font-size:12px; color:var(--muted); }
+  header { position:fixed; top:0; left:0; right:0; z-index:50; background:rgba(10,11,13,.85); backdrop-filter:blur(12px); border-bottom:1px solid rgba(240,242,245,.06); }
+  .nav { display:flex; align-items:center; justify-content:space-between; height:64px; }
+  .logo { font-family:'Cormorant Garamond',sans-serif; font-weight:700; font-size:22px; letter-spacing:-.02em; }
+  .logo span { color:var(--primary); }
+  .nav-links { display:flex; gap:28px; font-size:14px; color:var(--muted); }
+  .nav-links a:hover { color:var(--accent); }
+  .btn { display:inline-flex; align-items:center; gap:8px; background:var(--primary); color:#1a080d; font-weight:600; font-size:14px; padding:12px 22px; border-radius:var(--radius-sm); transition:filter .2s, transform .2s; }
+  .btn:hover { filter:brightness(1.12); transform:translateY(-1px); }
+  .btn.ghost { background:var(--surface-hi); color:var(--accent); }
+  .hamburger { display:none; background:none; border:none; color:var(--accent); font-size:24px; cursor:pointer; }
+  .hero { padding:150px 0 80px; position:relative; overflow:hidden; }
+  .hero-bg { position:absolute; inset:0; z-index:-1; }
+  .hero-bg img { width:100%; height:100%; object-fit:cover; opacity:.3; }
+  .hero-bg::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,11,13,.6) 0%, var(--base) 94%); }
+  .hero .mono { color:var(--primary); }
+  h1 { font-family:'Cormorant Garamond',sans-serif; font-weight:700; font-size:clamp(38px,6.5vw,70px); line-height:1.05; letter-spacing:-.02em; margin:18px 0 20px; max-width:760px; }
+  h1 em { font-style:normal; color:var(--primary); }
+  .hero p { font-size:18px; color:var(--muted); max-width:560px; margin-bottom:32px; }
+  .hero-cta { display:flex; gap:14px; flex-wrap:wrap; }
+  .hero-meta { display:flex; gap:24px; margin-top:48px; flex-wrap:wrap; }
+  .hero-meta div { display:flex; align-items:center; gap:8px; }
+  .stars { color:#f4b942; letter-spacing:2px; }
+  section { padding:80px 0; }
+  .sec-head { margin-bottom:44px; }
+  .sec-head h2 { font-family:'Cormorant Garamond',sans-serif; font-size:clamp(28px,4vw,44px); letter-spacing:-.02em; margin-top:10px; }
+  .sec-head p { color:var(--muted); margin-top:8px; max-width:560px; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .about-grid img { border-radius:var(--radius); box-shadow:0 8px 24px rgba(0,0,0,.5); }
+  .about-grid h3 { font-family:'Cormorant Garamond',sans-serif; font-size:24px; margin-bottom:14px; }
+  .about-grid p { color:var(--muted); margin-bottom:14px; }
+  .hours { display:grid; grid-template-columns:1fr 1fr; gap:8px 32px; margin-top:24px; background:var(--surface); padding:20px; border-radius:var(--radius); }
+  .hours .row { display:flex; justify-content:space-between; font-size:14px; gap:12px; }
+  .hours .row span:last-child { color:var(--accent); font-weight:500; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .card { background:var(--surface); border-radius:var(--radius); padding:28px; box-shadow:0 8px 24px rgba(0,0,0,.5); transition:transform .2s, background .2s; }
+  .card:hover { transform:translateY(-4px); background:var(--surface-hi); }
+  .card .num { font-family:'JetBrains Mono',monospace; color:var(--primary); font-size:13px; }
+  .card h3 { font-family:'Cormorant Garamond',sans-serif; font-size:19px; margin:10px 0 8px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .gallery img { width:100%; height:240px; object-fit:cover; border-radius:var(--radius); transition:transform .3s, box-shadow .3s; box-shadow:0 4px 16px rgba(0,0,0,.4); }
+  .gallery img:hover { transform:scale(1.03); box-shadow:0 8px 28px rgba(47,158,99,.18); }
+  .loc { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+  .loc .addr { background:var(--surface); padding:24px; border-radius:var(--radius); margin-bottom:16px; }
+  .loc .addr .mono { color:var(--primary); }
+  .loc .addr h3 { font-family:'Cormorant Garamond',sans-serif; margin:8px 0; font-size:20px; }
+  .loc .addr p { color:var(--muted); font-size:14px; }
+  .map { border-radius:var(--radius); overflow:hidden; box-shadow:0 8px 24px rgba(0,0,0,.5); min-height:320px; background:var(--surface-hi); }
+  footer { border-top:1px solid rgba(240,242,245,.06); padding:40px 0 56px; }
+  footer p { color:var(--muted); font-size:13px; }
+  @media(max-width:820px){
+    .nav-links { display:none; }
+    .hamburger { display:block; }
+    .about-grid, .loc, .hours { grid-template-columns:1fr; }
+    .hero { padding-top:120px; }
+  }
 </style>
 </head>
 <body>
@@ -87,51 +88,51 @@
 <script src="https://unpkg.com/htm@3.1.1/dist/htm.js"></script>
 <script>
 const h = window.htm.bind(window.React.createElement);
-const {{ useState }} = window.React;
+const { useState } = window.React;
 const WHATSAPP = "5511937532426";
-const WA_LINK = `https://wa.me/${5511937532426}?text=${{encodeURIComponent("Oi! Vim pelo site do Studio Charme. Quero agendar um horário.")}}`;
+const WA_LINK = `https://wa.me/$5511937532426?text=${encodeURIComponent("Oi! Vim pelo site do Studio Charme. Quero agendar um horário.")}`;
 const ITEMS = [{"n": "01", "t": "Alisamento", "d": "Resultado liso, brilhante e duradouro."}, {"n": "02", "t": "Cabelo", "d": "Corte, coloração e tratamentos."}, {"n": "03", "t": "Estética", "d": "Massagem, pedras quentes e aromaterapia."}, {"n": "04", "t": "Bem-estar", "d": "Pacotes que relaxam corpo e alma."}];
 const GALLERY = ["img/hero.jpg", "img/promocao.jpg", "img/galeria-1.jpg"];
-function App() {{
+function App() {
   const [open, setOpen] = useState(false);
   return h`<div>
     <header>
       <div className="wrap nav">
-        <div className="logo"><span></span></div>
+        <div className="logo">Studio<span>Charme</span></div>
         <nav className="nav-links">
           <a href="#sobre">Sobre</a><a href="#servicos">Serviços</a>
           <a href="#galeria">Galeria</a><a href="#local">Local</a>
         </nav>
-        <a className="btn" href=${{WA_LINK}} target="_blank" rel="noopener"></a>
-        <button className="hamburger" onClick=${{() => setOpen(!open)}}>${{open ? "✕" : "☰"}}</button>
+        <a className="btn" href=${WA_LINK} target="_blank" rel="noopener">Agendar no WhatsApp</a>
+        <button className="hamburger" onClick=${() => setOpen(!open)}>${open ? "✕" : "☰"}</button>
       </div>
     </header>
     <section className="hero">
-      <div className="hero-bg"><img src="img/hero.jpg" alt="" /></div>
+      <div className="hero-bg"><img src="img/hero.jpg" alt="Studio Charme" /></div>
       <div className="wrap">
-        <div className="mono">●  ·  · Nota </div>
-        <h1></h1>
-        <p></p>
+        <div className="mono">● Colônia · Jundiaí · Nota 4,9</div>
+        <h1>Beleza com <em>cuidado</em></h1>
+        <p>Alisamento, cabelo e estética com resultado impecável e bem-estar do início ao fim.</p>
         <div className="hero-cta">
-          <a className="btn" href=${{WA_LINK}} target="_blank" rel="noopener"></a>
-          <a className="btn ghost" href="#galeria"></a>
+          <a className="btn" href=${WA_LINK} target="_blank" rel="noopener">Chamar no WhatsApp</a>
+          <a className="btn ghost" href="#galeria">Ver o studio</a>
         </div>
         <div className="hero-meta">
-          <div><span className="stars">★★★★★</span><span className="mono"> (+ avaliações)</span></div>
-          <div className="mono"></div>
+          <div><span className="stars">★★★★★</span><span className="mono">4,9 (160+ avaliações)</span></div>
+          <div className="mono">Ter–Sáb · 08h às 20h</div>
         </div>
       </div>
     </section>
     <section id="sobre">
       <div className="wrap">
-        <div className="sec-head"><div className="mono">// </div><h2></h2><p></p></div>
+        <div className="sec-head"><div className="mono">// O Studio</div><h2>Carinho em cada detalhe</h2><p>Nota 4,9 no Google: clientes que voltam e indicam.</p></div>
         <div className="about-grid">
-          <img src="img/" alt="" />
+          <img src="img/hero.jpg" alt="Resultado do Studio Charme" />
           <div>
-            <h3></h3>
+            <h3>Do cabelo ao relaxamento</h3>
             <p>Alisamento e tratamentos com produtos de qualidade e resultado que dura.</p><p>Pacotes de bem-estar, como massagem com pedras quentes e aromaterapia.</p>
             <div className="hours">
-              
+              <div className="row"><span className="mono">Ter – Sex</span><span>08:00 – 20:00</span></div><div className="row"><span className="mono">Sáb</span><span>08:00 – 20:00</span></div><div className="row"><span className="mono">Dom/Seg</span><span>Fechado</span></div>
             </div>
           </div>
         </div>
@@ -139,19 +140,19 @@ function App() {{
     </section>
     <section id="servicos">
       <div className="wrap">
-        <div className="sec-head"><div className="mono">// Serviços</div><h2></h2></div>
+        <div className="sec-head"><div className="mono">// Serviços</div><h2>O que a gente faz</h2></div>
         <div className="cards">
-          ${{ITEMS.map(m => h`<div className="card" key=${{m.n}}>
-            <div className="num">${{m.n}}</div><h3>${{m.t}}</h3><p>${{m.d}}</p>
-          </div>`)}}
+          ${ITEMS.map(m => h`<div className="card" key=${m.n}>
+            <div className="num">${m.n}</div><h3>${m.t}</h3><p>${m.d}</p>
+          </div>`)}
         </div>
       </div>
     </section>
     <section id="galeria">
       <div className="wrap">
-        <div className="sec-head"><div className="mono">// Galeria</div><h2></h2></div>
+        <div className="sec-head"><div className="mono">// Galeria</div><h2>Nosso trabalho</h2></div>
         <div className="gallery">
-          ${{GALLERY.map((g,i) => h`<img key=${{i}} src=${{g}} alt="" loading="lazy" />`)}}
+          ${GALLERY.map((g,i) => h`<img key=${i} src=${g} alt="Fotos reais do Studio Charme" loading="lazy" />`)}
         </div>
       </div>
     </section>
@@ -162,33 +163,33 @@ function App() {{
           <div>
             <div className="addr">
               <div className="mono">Endereço</div>
-              <h3></h3>
-              <p></p>
+              <h3>Studio Charme</h3>
+              <p>R. Dr. Antenor Soares Gandra, 1957 — Colônia<br/>Jundiaí · SP · 13219-211</p>
             </div>
             <div className="addr">
               <div className="mono">Contato</div>
-              <h3></h3>
-              <p></p>
+              <h3>(11) 93753-2426</h3>
+              <p>Agendamentos pelo WhatsApp.</p>
             </div>
-            <a className="btn" href=${{WA_LINK}} target="_blank" rel="noopener"></a>
+            <a className="btn" href=${WA_LINK} target="_blank" rel="noopener">Agendar agora</a>
           </div>
           <div className="map">
-            <iframe title="Mapa" width="100%" height="100%" style=${{{{border:0,minHeight:"320px"}}}} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
-              src="https://www.google.com/maps?q=&output=embed"></iframe>
+            <iframe title="Mapa" width="100%" height="100%" style=${{border:0,minHeight:"320px"}} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=R. Dr. Antenor Soares Gandra, 1957 - Colonia, Jundiai - SP&output=embed"></iframe>
           </div>
         </div>
       </div>
     </section>
     <footer>
       <div className="wrap">
-        <div className="logo"><span></span></div>
-        <p style=${{{{marginTop:"12px"}}}}></p>
-        <p>© 2026 . Todos os direitos reservados.</p>
+        <div className="logo">Studio<span>Charme</span></div>
+        <p style=${{marginTop:"12px"}}>Beleza e estética · Jundiaí · (11) 93753-2426</p>
+        <p>© 2026 Studio Charme. Todos os direitos reservados.</p>
       </div>
     </footer>
   </div>`;
-}}
-window.ReactDOM.createRoot(document.getElementById('root')).render(h`<${{App}}/>`);
+}
+window.ReactDOM.createRoot(document.getElementById('root')).render(h`<${App}/>`);
 </script>
 </body>
 </html>
